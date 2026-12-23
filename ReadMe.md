@@ -15,7 +15,7 @@ A decentralized web application for issuing and verifying academic or profession
 - **Development & Deployment:** Hardhat (`hardhat`, `@nomicfoundation/hardhat-toolbox`)
 - **Frontend:** HTML/CSS/JS, Web Crypto API (SHA-256), `ethers.js` v6.13.4, MetaMask
 - **Backend:** Python, Flask, `web3.py`
-- **RPC Provider:** PublicNode (`[https://ethereum-sepolia-rpc.publicnode.com](https://ethereum-sepolia-rpc.publicnode.com)`)
+- **RPC Provider:** PublicNode (`https://ethereum-sepolia-rpc.publicnode.com`)
 
 ## Project Structure
 ```text
@@ -31,62 +31,10 @@ cert-verify-demo/
 
 ## Live Contract (Ethereum Sepolia)
 - **Contract Address:** `0x85b35b609301Ec6FD603A7331D65d4E8D22b4B58`
-- **Explorer:** [https://sepolia.etherscan.io/address/0x85b35b609301Ec6FD603A7331D65d4E8D22b4B58](https://sepolia.etherscan.io/address/0x85b35b609301Ec6FD603A7331D65d4E8D22b4B58)
+- **Explorer:** https://sepolia.etherscan.io/address/0x85b35b609301Ec6FD603A7331D65d4E8D22b4B58
 
 ## How to Run Locally
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Govind127/<your-repo-name>.git
-cd <your-repo-name>
-```
-
-### 2. Install Node.js dependencies (Hardhat)
-```bash
-npm install
-```
-
-### 3. Configure `hardhat.config.js`
-Create or update `hardhat.config.js` with your Sepolia RPC URL and testnet wallet private key (never commit real private keys):
-```javascript
-require("@nomicfoundation/hardhat-toolbox");
-
-const SEPOLIA_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
-const PRIVATE_KEY = "YOUR_METAMASK_TESTNET_PRIVATE_KEY";
-
-module.exports = {
-  solidity: "0.8.20",
-  networks: {
-    localhost: { url: "http://127.0.0.1:8545", chainId: 31337 },
-    sepolia: { url: SEPOLIA_RPC_URL, accounts: [PRIVATE_KEY], chainId: 11155111 },
-  },
-};
-```
-
-### 4. Deploy the smart contract (optional if using the existing Sepolia deployment)
-```bash
-npx hardhat run scripts/deploy.js --network sepolia
-```
-This automatically updates `contract_data.json` with the new contract address and ABI.
-
-### 5. Set up Python environment & run Flask
-```bash
-python -m venv venv
-# Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source venv/bin/activate
-
-pip install flask web3
-python app.py
-```
-
-### 6. Open the app
-1. Open `[http://127.0.0.1:5000](http://127.0.0.1:5000)` in a browser with MetaMask installed.
-2. Switch MetaMask to **Sepolia** (Chain ID `11155111`) using the deployer account funded with testnet ETH.
-3. Click **Connect MetaMask**, upload a certificate file, and test issuance and verification.
-
-## Future Scope
-- Decentralized PDF storage via IPFS / Pinata
-- Certificate revocation (`onlyAdmin`) and live audit logs
-- Scannable QR codes linking directly to on-chain verification
+git clone
