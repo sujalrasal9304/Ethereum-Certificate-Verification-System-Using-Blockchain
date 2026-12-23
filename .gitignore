@@ -1,0 +1,4 @@
+hardhat.config.js
+node_modules/
+venv/
+__pycache__/
